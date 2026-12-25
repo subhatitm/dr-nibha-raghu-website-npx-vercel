@@ -45,7 +45,6 @@ const nextConfig: NextConfig = {
               "microphone=()",
               "payment=()",
               "usb=()",
-              "interest-cohort=()",
             ].join(", "),
           },
           // HSTS - enforce HTTPS
@@ -73,10 +72,6 @@ const nextConfig: NextConfig = {
   // Image optimization
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
     ],
     formats: ["image/avif", "image/webp"],
   },
@@ -94,7 +89,7 @@ const nextConfig: NextConfig = {
 
   // Compiler options
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
   },
 };
 

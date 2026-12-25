@@ -11,7 +11,8 @@ export default function DioramaSection({ departments, selected, onSelect }: {
   selected: number;
   onSelect: (index: number) => void;
 }) {
-  const activeDepartment = departments[selected];
+  const activeDepartment = departments[selected] ?? departments[0];
+  if (!activeDepartment) return null;
   const activeDept = activeDepartment.id;
 
   return (
@@ -49,7 +50,7 @@ export default function DioramaSection({ departments, selected, onSelect }: {
           aria-label="Department filters"
         >
           {departments.map((dept, index) => (
-            <button
+            <button type="button"
               key={dept.id}
               onClick={() => onSelect(index)}
               aria-pressed={activeDept === dept.id}
@@ -87,7 +88,7 @@ export default function DioramaSection({ departments, selected, onSelect }: {
               <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl"
                 style={{ background: "linear-gradient(135deg, var(--warm-accent), var(--warm-muted))" }}
               >
-                {activeDepartment.icon}
+                <span aria-hidden="true">{activeDepartment.icon}</span>
               </div>
               <div>
                 <h3 className="font-display text-xl font-bold text-text-primary">
@@ -118,7 +119,7 @@ export default function DioramaSection({ departments, selected, onSelect }: {
               key={feature.title}
               className="glass-warm card p-6 text-center"
             >
-              <div className="text-3xl mb-3">{feature.icon}</div>
+              <div className="text-3xl mb-3"><span aria-hidden="true">{feature.icon}</span></div>
               <h4 className="font-display text-lg font-bold text-text-primary mb-2">{feature.title}</h4>
               <p className="text-text-muted text-sm">{feature.desc}</p>
             </div>

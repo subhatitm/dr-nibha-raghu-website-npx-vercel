@@ -16,7 +16,7 @@ export function GET(request: Request) {
   const address = ["", "", contact.street, contact.city, contact.region, contact.postcode, contact.country];
   const lines = ["BEGIN:VCARD", "VERSION:3.0", `FN:${escapeText(contact.doctor)}`,
     `N:;${escapeText(contact.doctor)};;;`, `ORG:${escapeText(contact.clinic)}`,
-    `TEL;TYPE=WORK:${contact.phone}`, "ADR;TYPE=WORK:" + address.map(escapeText).join(";"), "END:VCARD", ""];
+    `TEL;TYPE=WORK:${escapeText(contact.phone)}`, "ADR;TYPE=WORK:" + address.map(escapeText).join(";"), "END:VCARD", ""];
   return new Response(lines.join("\r\n"), { headers: {
     "Content-Type": "text/vcard; charset=utf-8",
     "Content-Disposition": 'attachment; filename="dr-nibha-raghu.vcf"',

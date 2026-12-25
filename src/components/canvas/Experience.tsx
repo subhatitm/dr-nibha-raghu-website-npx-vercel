@@ -144,7 +144,7 @@ function ParticleHelix({ progress }: { progress: number }) {
 function HospitalDiorama({ activeDepartment, departments }: { activeDepartment: number; departments: Department[] }) {
   const groupRef = useRef<THREE.Group>(null);
 
-  const { x, z } = departments[activeDepartment].position;
+  const { x, z } = (departments[activeDepartment] ?? departments[0])?.position ?? { x: 0, z: 0 };
   const targetPosition = useMemo(() => new THREE.Vector3(-x * 0.5, 0, -z * 0.5), [x, z]);
 
   useFrame((state) => {
@@ -440,7 +440,7 @@ export function ExperienceCanvas({ progress, currentScene, department, departmen
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.2;
         gl.shadowMap.enabled = true;
-        gl.shadowMap.type = THREE.PCFSoftShadowMap;
+        gl.shadowMap.type = THREE.PCFShadowMap;
       }}
     >
       <color attach="background" args={[0x031612]} />
